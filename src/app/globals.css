@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #030507;
+  --color-slate-deep: #080d12;
+  --color-steel: #9aa6b2;
+  --color-silver: #e8eef2;
+  --color-emerald-doom: #10b981;
+  --color-emerald-bright: #34d399;
+  --color-emerald-sanctum: #064e3b;
+  --font-display: var(--font-display), "Barlow Condensed", sans-serif;
+  --font-sovereign: var(--font-sovereign), "Cinzel", serif;
+  --font-sans: var(--font-sans), "Space Grotesk", sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #030507;
+  --doom-emerald: #10b981;
+  --doom-emerald-bright: #34d399;
+  --vskew: 0deg;
+}
+
+html {
+  background-color: #030507;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: #030507;
+  color: #e8eef2;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+html.reel-clean-chrome {
+  scrollbar-width: none;
+}
+html.reel-clean-chrome::-webkit-scrollbar {
+  display: none;
+}
+
+.metallic-title {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e2eaf0 34%,
+    #8d9ba8 68%,
+    #d4dde5 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.emerald-title {
+  background: linear-gradient(
+    180deg,
+    #d1fae5 0%,
+    #34d399 45%,
+    #059669 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vel-skew {
+  transform: skewY(var(--vskew, 0deg));
+  will-change: transform;
+}
+
+.film-grain {
+  background-image: radial-gradient(
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 0
+    ),
+    radial-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 0);
+  background-size: 24px 24px, 37px 37px;
+  background-position: 0 0, 11px 17px;
+  opacity: 0.42;
+  pointer-events: none;
+}
+
+.comic-halftone {
+  background-image: radial-gradient(rgba(12, 6, 2, 0.42) 1px, transparent 0);
+  background-size: 6px 6px;
+}
+
+@keyframes comicFlipPage {
+  0% {
+    transform: rotateX(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateX(-78deg) scale(0.97);
+    opacity: 0.08;
+  }
+}
+
+@keyframes introLogoZoom {
+  0% {
+    transform: scale(1.22);
+    opacity: 0;
+    letter-spacing: 0.14em;
+  }
+  32% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+    letter-spacing: 0.04em;
+  }
+}
+
+@keyframes specularSweep {
+  0% {
+    transform: translateX(-40%) skewX(-24deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateX(460%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ambientKenBurns {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.028);
+  }
+}
+
+.comic-flip-sheet {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: comicFlipPage 115ms cubic-bezier(0.4, 0, 0.8, 0.6) forwards;
+  }
+}
+
+.intro-logo-zoom {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: introLogoZoom 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+.specular-sweep-bar {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  @media (prefers-reduced-motion: no-preference) {
+    animation: specularSweep 1.15s 0.25s ease-out forwards;
+  }
+}
+
+.living-cinema-breath {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ambientKenBurns 11s ease-in-out infinite;
+  }
+}
+
+:where(a, button, [tabindex="0"]):focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vel-skew {
+    transform: none !important;
+  }
+}
